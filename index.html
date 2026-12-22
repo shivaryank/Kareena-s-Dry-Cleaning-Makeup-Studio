@@ -2,537 +2,451 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#3f4934">
   <meta name="description" content="Kareena's Dry Cleaners & Beauty Salon in Check Post, Piska Nagri, Ranchi. Book free home pickup for dry cleaning and laundry in 60 seconds, or explore our studio makeup and salon services.">
   <title>Kareena's Dry Cleaners &amp; Beauty Salon | Ranchi</title>
+  <!-- Load Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#f7f3eb',
+            paper: '#fffdf8',
+            olive: {
+              DEFAULT: '#3f4934',
+              muted: '#596249',
+              dark: '#2d3524',
+              charcoal: '#293024'
+            },
+            ink: '#25271f',
+            rose: {
+              DEFAULT: '#b98478',
+              soft: '#ead8d2',
+              tint: '#f5e8e4'
+            },
+            sage: {
+              soft: '#edf0e8'
+            },
+            hairline: '#ddd7cb',
+            muted: '#6d6d63'
+          },
+          fontFamily: {
+            serif: ['Georgia', '"Times New Roman"', 'serif'],
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif']
+          },
+          boxShadow: {
+            editorial: '0 20px 55px rgba(46, 48, 36, 0.10)',
+            float: '0 18px 40px rgba(37, 39, 31, 0.18)'
+          }
+        }
+      }
+    }
+  </script>
   <style>
-    :root {
-      --ivory: #f7f3eb;
-      --paper: #fffdf8;
-      --olive: #3f4934;
-      --olive-2: #596249;
-      --ink: #25271f;
-      --muted: #6d6d63;
-      --rose: #b98478;
-      --rose-soft: #ead8d2;
-      --sage-soft: #edf0e8;
-      --line: #ddd7cb;
-      --shadow: 0 20px 55px rgba(46, 48, 36, .10);
-      --radius: 24px;
-    }
-
-    * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      color: var(--ink);
-      background: var(--ivory);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.6;
+    .mark {
+      width: 37px;
+      height: 42px;
+      position: relative;
+      flex: 0 0 auto;
     }
-    a { color: inherit; }
-    button, a { -webkit-tap-highlight-color: transparent; }
-    .wrap { width: min(1160px, calc(100% - 40px)); margin: auto; }
-    .eyebrow {
-      margin: 0 0 12px;
-      color: var(--rose);
-      font-size: .78rem;
-      font-weight: 800;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-    }
-    h1, h2, h3, .brand-name {
-      font-family: Georgia, "Times New Roman", serif;
-      line-height: 1.08;
-      font-weight: 500;
-    }
-    h1 { margin: 0; font-size: clamp(2.8rem, 6.2vw, 5.4rem); letter-spacing: -.04em; }
-    h2 { margin: 0; font-size: clamp(2rem, 4.5vw, 3.6rem); letter-spacing: -.03em; }
-    h3 { margin: 0 0 10px; font-size: 1.6rem; }
-    p { color: var(--muted); }
-
-    .skip-link { position: absolute; left: -9999px; }
-    .skip-link:focus { left: 12px; top: 12px; z-index: 99; padding: 10px 14px; background: #fff; }
-
-    /* Header */
-    header {
-      position: sticky; top: 0; z-index: 20;
-      background: rgba(247, 243, 235, .92);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(63,73,52,.10);
-    }
-    nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; min-width: 0; }
-    .mark { width: 37px; height: 42px; position: relative; flex: 0 0 auto; }
     .mark::before, .mark::after {
-      content: ""; position: absolute; border: 2px solid var(--rose); border-radius: 70% 10% 70% 10%;
-      width: 20px; height: 29px; top: 4px;
+      content: "";
+      position: absolute;
+      border: 2px solid #b98478;
+      border-radius: 70% 10% 70% 10%;
+      width: 20px;
+      height: 29px;
+      top: 4px;
     }
     .mark::before { left: 2px; transform: rotate(-31deg); }
     .mark::after { right: 2px; transform: rotate(31deg) scaleX(-1); }
-    .brand-name { display: block; font-size: 1.5rem; }
-    .brand-sub { display: block; color: var(--muted); font-size: .62rem; letter-spacing: .12em; text-transform: uppercase; }
-    .nav-links { display: flex; align-items: center; gap: 26px; }
-    .nav-links a { text-decoration: none; font-size: .92rem; font-weight: 650; transition: color .2s; }
-    .nav-links a:hover { color: var(--rose); }
-    .nav-cta {
-      padding: 11px 20px; color: #fff !important; background: var(--olive);
-      border-radius: 999px; transition: transform .2s, background .2s !important;
-    }
-    .nav-cta:hover { background: var(--olive-2); transform: translateY(-1px); }
-    .menu { display: none; border: 0; background: transparent; font-size: 1.7rem; cursor: pointer; color: var(--ink); }
-
-    /* Buttons */
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
-      min-height: 52px; padding: 0 24px; border: 1px solid var(--olive); border-radius: 999px;
-      text-decoration: none; font-weight: 750; font-size: .96rem; transition: transform .2s, background .2s, box-shadow .2s;
-    }
-    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(46, 48, 36, .12); }
-    .btn-primary { color: #fff; background: var(--olive); }
-    .btn-primary:hover { background: var(--olive-2); }
-    .btn-light { color: var(--olive); background: #fff; border-color: #fff; }
-    .btn-secondary { background: transparent; color: var(--olive); }
-
-    /* Big Top 60-Second Booking Banner Hero */
-    .hero { padding: 36px 0 64px; }
-    .hero-banner {
-      display: grid; grid-template-columns: 1.15fr .85fr;
-      background: linear-gradient(135deg, var(--olive) 0%, #2d3524 100%);
-      color: #fff;
-      border-radius: 30px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      min-height: 490px;
-      position: relative;
-    }
-    .hero-copy {
-      padding: 58px 54px;
-      display: flex; flex-direction: column; justify-content: center;
-      position: relative; z-index: 2;
-    }
-    .hero-badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      width: fit-content; padding: 7px 14px; margin-bottom: 20px;
-      background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22);
-      border-radius: 999px; font-size: .78rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase;
-      color: #f3dfd8;
-    }
-    .hero-badge .dot { width: 8px; height: 8px; border-radius: 50%; background: #a8e6a3; }
-    .hero-copy h1 { color: #fff; margin-bottom: 18px; }
-    .hero-copy h1 span { color: var(--rose-soft); font-style: italic; }
-    .hero-copy p { color: rgba(255,255,255,.82); font-size: 1.08rem; max-width: 520px; margin: 0 0 28px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
-    .trust { display: flex; flex-wrap: wrap; gap: 18px; color: rgba(255,255,255,.78); font-size: .88rem; }
-    .trust span::before { content: "✓"; color: #e2b8ad; font-weight: 900; margin-right: 7px; }
-
-    /* Visual Art Side of Banner */
-    .hero-visual {
-      position: relative;
-      background: linear-gradient(150deg, #e5dfd2 0%, #cfc8b8 100%);
-      display: flex; align-items: center; justify-content: center;
-      padding: 40px 30px;
-      text-decoration: none;
-      overflow: hidden;
-    }
-    .hero-visual:hover .booking-card-float { transform: translateY(-6px); }
-    .rack-bar {
-      position: absolute; top: 68px; left: 10%; right: 10%; height: 6px;
-      background: #4e463a; border-radius: 99px;
-    }
-    .garments {
-      display: flex; align-items: flex-start; justify-content: center; gap: 18px;
-      width: 100%; height: 100%; padding-top: 64px;
-    }
-    .garment {
-      width: 26%; height: 68%; border-radius: 40px 40px 14px 14px;
-      box-shadow: inset 0 0 30px rgba(0,0,0,.05), 0 12px 24px rgba(0,0,0,.08);
-      position: relative;
-    }
-    .garment:nth-child(1) { background: #fbf8f3; height: 64%; }
-    .garment:nth-child(2) { background: #b4c2c1; height: 74%; }
-    .garment:nth-child(3) { background: #e8d5c9; height: 66%; }
-    .garment::before {
-      content: ""; position: absolute; top: -22px; left: 50%; transform: translateX(-50%);
-      width: 36px; height: 22px; border: 3px solid #6b5642; border-bottom: 0; border-radius: 50% 50% 0 0;
-    }
-    .booking-card-float {
-      position: absolute; bottom: 28px; left: 28px; right: 28px;
-      background: rgba(255, 253, 248, .96); backdrop-filter: blur(8px);
-      color: var(--ink); padding: 20px 22px; border-radius: 20px;
-      box-shadow: 0 18px 40px rgba(37,39,31,.18);
-      display: flex; align-items: center; justify-content: space-between; gap: 16px;
-      transition: transform .25s ease;
-    }
-    .booking-card-float strong { display: block; font-family: Georgia, serif; font-size: 1.25rem; color: var(--olive); }
-    .booking-card-float small { color: var(--muted); font-size: .84rem; }
-    .booking-arrow {
-      flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%;
-      background: var(--olive); color: #fff; display: grid; place-items: center; font-size: 1.2rem;
-    }
-
-    /* Sections */
-    section { padding: 80px 0; }
-    .section-head { display: grid; grid-template-columns: 1fr .75fr; gap: 40px; align-items: end; margin-bottom: 38px; }
-    .section-head p { margin: 0; }
-
-    /* Services & Pricing */
-    .services { background: var(--paper); }
-    .service-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
-    .card { padding: 36px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
-    .service-card { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
-    .service-card.laundry { background: var(--sage-soft); }
-    .service-card.salon { background: #f5e8e4; }
-    .icon { width: 52px; height: 52px; display: grid; place-items: center; margin-bottom: 22px; border: 1px solid currentColor; border-radius: 50%; font-size: 1.35rem; color: var(--olive); }
-    .salon .icon { color: var(--rose); }
-    .service-list { padding: 0; margin: 18px 0 0; columns: 2; list-style: none; color: var(--muted); }
-    .service-list li { margin: 8px 0; break-inside: avoid; font-size: .95rem; }
-    .service-list li::before { content: "•"; color: var(--rose); margin-right: 8px; }
-    .rate-strip {
-      display: flex; flex-wrap: wrap; gap: 12px;
-      padding-top: 20px; border-top: 1px solid rgba(37,39,31,.12);
-    }
-    .rate-pill {
-      padding: 8px 14px; background: rgba(255,255,255,.78);
-      border-radius: 999px; font-size: .86rem; font-weight: 700; color: var(--olive);
-    }
-    .card-link {
-      display: inline-flex; align-items: center; gap: 6px;
-      font-weight: 750; font-size: .94rem; text-decoration: none; color: var(--olive);
-    }
-    .card-link:hover { color: var(--rose); }
-
-    /* 3-Step Booking Strip */
-    .steps-band {
-      background: var(--olive); color: #fff; padding: 64px 0;
-    }
-    .steps-band h2 { color: #fff; margin-bottom: 34px; }
-    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-bottom: 34px; }
-    .step-item {
-      padding: 26px; background: rgba(255,255,255,.08);
-      border: 1px solid rgba(255,255,255,.14); border-radius: 20px;
-    }
-    .step-num { font-family: Georgia, serif; font-size: 2rem; color: var(--rose-soft); line-height: 1; margin-bottom: 12px; }
-    .step-item strong { display: block; font-size: 1.08rem; margin-bottom: 6px; }
-    .step-item p { color: rgba(255,255,255,.74); margin: 0; font-size: .92rem; }
-
-    /* About / Why Us */
-    .why-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 48px; align-items: center; }
-    .quote { padding: 44px; color: #fff; background: var(--olive); border-radius: var(--radius); box-shadow: var(--shadow); }
-    .quote h2 { color: #fff; margin-bottom: 16px; }
-    .quote p { color: rgba(255,255,255,.80); font-size: 1.06rem; margin-bottom: 24px; }
-    .features { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
-    .feature { padding: 22px; background: rgba(255,255,255,.55); border-top: 2px solid var(--line); border-radius: 12px; }
-    .feature strong { display: block; margin-bottom: 5px; font-size: 1.02rem; }
-    .feature span { color: var(--muted); font-size: .92rem; }
-
-    /* Gallery */
-    .gallery { background: var(--paper); }
-    .gallery-grid { display: grid; grid-template-columns: 1.2fr .8fr .8fr; gap: 16px; }
-    .gallery-item {
-      min-height: 250px; padding: 24px; display: flex; align-items: end; border-radius: 20px;
-      background: linear-gradient(145deg, #e8e2d5, #c8cfc2);
-    }
-    .gallery-item:nth-child(2) { background: linear-gradient(145deg, #f1dcd5, #d7b2aa); }
-    .gallery-item:nth-child(3) { background: linear-gradient(145deg, #d4d9d2, #aeb8aa); }
-    .gallery-item span { padding: 7px 14px; background: rgba(255,255,255,.88); border-radius: 999px; font-size: .84rem; font-weight: 650; }
-
-    /* Contact */
-    .contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 24px; }
-    .contact-panel { color: #fff; background: var(--olive); }
-    .contact-panel h2, .contact-panel p { color: #fff; }
-    .contact-list { display: grid; gap: 12px; margin-top: 26px; }
-    .contact-row { padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.18); }
-    .contact-row small { display: block; color: rgba(255,255,255,.65); text-transform: uppercase; letter-spacing: .11em; font-size: .72rem; }
-    .contact-row a { text-decoration: none; font-weight: 700; font-size: 1.04rem; }
-    .details { display: grid; gap: 22px; }
-    .hours { display: grid; grid-template-columns: 1fr auto; gap: 10px 24px; color: var(--muted); }
-    .map-card {
-      padding: 32px; border: 1px dashed #9a9b8d; border-radius: var(--radius);
-      background: #f3f0e7; display: flex; flex-direction: column; justify-content: center; gap: 12px;
-    }
-
-    footer { padding: 34px 0; color: rgba(255,255,255,.76); background: #293024; font-size: .92rem; }
-    .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
-    footer a { color: #fff; text-decoration: none; font-weight: 650; }
-    footer a:hover { color: var(--rose-soft); }
-
-    @media (max-width: 920px) {
-      .hero-banner, .why-grid, .contact-grid, .section-head { grid-template-columns: 1fr; }
-      .hero-copy { padding: 42px 30px; }
-      .hero-visual { min-height: 360px; }
-      .steps-grid { grid-template-columns: 1fr; }
-      .gallery-grid { grid-template-columns: 1fr 1fr; }
-      .gallery-item:first-child { grid-column: 1 / -1; }
-    }
-    @media (max-width: 780px) {
-      .menu { display: block; }
-      .nav-links {
-        display: none; position: absolute; top: 78px; left: 0; right: 0;
-        padding: 22px; background: var(--paper); border-bottom: 1px solid var(--line);
-        flex-direction: column; align-items: stretch; gap: 16px;
-      }
-      .nav-links.open { display: flex; }
-      .nav-cta { text-align: center; }
-      .service-grid, .features, .gallery-grid { grid-template-columns: 1fr; }
-      .gallery-item:first-child { grid-column: auto; }
-      .service-list { columns: 1; }
-    }
-    @media (max-width: 560px) {
-      .wrap { width: min(100% - 26px, 1160px); }
-      nav { min-height: 70px; }
-      .nav-links { top: 70px; }
-      .hero { padding: 20px 0 48px; }
-      .hero-copy { padding: 34px 22px; }
-      .actions .btn { width: 100%; }
-      .card { padding: 26px; }
-      .booking-card-float { left: 16px; right: 16px; bottom: 16px; padding: 16px; }
-    }
   </style>
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
+<body class="bg-ivory text-ink font-sans antialiased leading-relaxed selection:bg-rose-soft selection:text-ink">
+  <!-- Skip Link -->
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-paper focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-lg focus:text-olive font-semibold">
+    Skip to content
+  </a>
 
-  <header>
-    <nav class="wrap" aria-label="Main navigation">
-      <a class="brand" href="#home" aria-label="Kareena's home">
+  <!-- Sticky Glassmorphic Header -->
+  <header class="sticky top-0 z-30 bg-ivory/90 backdrop-blur-md border-b border-olive/10">
+    <nav class="max-w-[1160px] mx-auto px-5 sm:px-6 min-h-[76px] flex items-center justify-between gap-4" aria-label="Main navigation">
+      <!-- Brand -->
+      <a href="#home" class="flex items-center gap-3 min-w-0" aria-label="Kareena's home">
         <span class="mark" aria-hidden="true"></span>
-        <span>
-          <span class="brand-name">Kareena's</span>
-          <span class="brand-sub">Dry Cleaners &amp; Beauty Salon</span>
+        <span class="leading-tight">
+          <span class="block font-serif text-2xl sm:text-[1.55rem] font-medium tracking-tight text-ink">Kareena's</span>
+          <span class="block text-[0.62rem] uppercase tracking-[0.12em] text-muted font-semibold">Dry Cleaners &amp; Beauty Salon</span>
         </span>
       </a>
-      <button class="menu" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">☰</button>
-      <div class="nav-links" id="nav-links">
-        <a href="#services">Services</a>
-        <a href="#about">About</a>
-        <a href="#gallery">Gallery</a>
-        <a href="#contact">Contact</a>
-        <a class="nav-cta" href="https://shivaryank.github.io/Kareena-s-booking-page/" target="_blank" rel="noopener noreferrer">Book in 60s</a>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="menu-btn" type="button" class="md:hidden p-2 rounded-xl text-ink hover:bg-olive/5 transition" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <svg id="menu-icon" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+
+      <!-- Navigation Links -->
+      <div id="nav-links" class="hidden md:flex md:items-center md:gap-7 absolute md:static top-[76px] left-0 right-0 bg-paper md:bg-transparent border-b md:border-b-0 border-hairline px-6 py-5 md:p-0 flex-col md:flex-row gap-4 shadow-lg md:shadow-none">
+        <a href="#services" class="text-[0.94rem] font-semibold text-ink hover:text-rose transition py-1">Services</a>
+        <a href="#about" class="text-[0.94rem] font-semibold text-ink hover:text-rose transition py-1">About</a>
+        <a href="#gallery" class="text-[0.94rem] font-semibold text-ink hover:text-rose transition py-1">Gallery</a>
+        <a href="#contact" class="text-[0.94rem] font-semibold text-ink hover:text-rose transition py-1">Contact</a>
+        <a href="https://shivaryank.github.io/Kareena-s-booking-page/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-olive text-white text-[0.92rem] font-bold hover:bg-olive-muted hover:-translate-y-0.5 transition shadow-sm">
+          Book in 60s
+        </a>
       </div>
     </nav>
   </header>
 
   <main id="main">
-    <!-- Top Big Booking Banner Hero -->
-    <section class="hero" id="home">
-      <div class="wrap">
-        <div class="hero-banner">
-          <div class="hero-copy">
-            <div class="hero-badge"><span class="dot"></span> Free Home Pickup • Book in 60 Sec</div>
-            <h1>Fresh clothes.<br><span>Confident you.</span></h1>
-            <p>Express dry cleaning, daily wear laundry, and personal beauty salon services in Check Post, Piska Nagri, Ranchi. Schedule a doorstep pickup in under a minute.</p>
-            <div class="actions">
-              <a class="btn btn-light" href="https://shivaryank.github.io/Kareena-s-booking-page/" target="_blank" rel="noopener noreferrer">Book Pickup in 60 Sec →</a>
-              <a class="btn" style="border-color:rgba(255,255,255,.45);color:#fff" href="#services">Explore Services</a>
+    <!-- Hero Section: Top Big Image for Booking in 60 Sec -->
+    <section id="home" class="pt-6 pb-12 sm:pt-9 sm:pb-16">
+      <div class="max-w-[1160px] mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 rounded-[28px] overflow-hidden shadow-editorial bg-gradient-to-br from-olive to-olive-dark min-h-[480px] lg:min-h-[520px]">
+          
+          <!-- Left Copy Column -->
+          <div class="lg:col-span-7 p-7 sm:p-12 lg:p-14 flex flex-col justify-center relative z-10">
+            <div class="inline-flex items-center gap-2 w-fit px-3.5 py-1.5 mb-5 rounded-full bg-white/10 border border-white/20 text-[0.75rem] font-bold tracking-[0.08em] uppercase text-[#f3dfd8]">
+              <span class="w-2 h-2 rounded-full bg-[#a8e6a3] animate-pulse"></span>
+              Free Home Pickup • Book in 60 Sec
             </div>
-            <div class="trust" aria-label="Service highlights">
-              <span>Free doorstep pickup</span>
-              <span>Express delivery</span>
-              <span>Careful garment handling</span>
+
+            <h1 class="font-serif text-[2.65rem] sm:text-6xl lg:text-[4.25rem] leading-[1.06] tracking-tight text-white mb-5 font-medium">
+              Fresh clothes.<br>
+              <span class="text-rose-soft italic">Confident you.</span>
+            </h1>
+
+            <p class="text-white/80 text-base sm:text-lg max-w-[520px] mb-7">
+              Express dry cleaning, daily wear laundry, and personal beauty salon services in Check Post, Piska Nagri, Ranchi. Schedule a doorstep pickup in under a minute.
+            </p>
+
+            <!-- Hero CTAs -->
+            <div class="flex flex-col sm:flex-row flex-wrap gap-3 mb-8">
+              <a href="https://shivaryank.github.io/Kareena-s-booking-page/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-full bg-white text-olive font-bold text-[0.96rem] hover:-translate-y-0.5 hover:shadow-lg transition">
+                Book Pickup in 60 Sec
+                <span aria-hidden="true">→</span>
+              </a>
+              <a href="#services" class="inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-full border border-white/45 text-white font-bold text-[0.96rem] hover:bg-white/10 hover:-translate-y-0.5 transition">
+                Explore Services
+              </a>
+            </div>
+
+            <!-- Trust Row -->
+            <div class="flex flex-wrap gap-x-5 gap-y-2 text-white/80 text-sm">
+              <span class="inline-flex items-center gap-1.5"><span class="text-[#e2b8ad] font-extrabold">✓</span> Free doorstep pickup</span>
+              <span class="inline-flex items-center gap-1.5"><span class="text-[#e2b8ad] font-extrabold">✓</span> Express delivery</span>
+              <span class="inline-flex items-center gap-1.5"><span class="text-[#e2b8ad] font-extrabold">✓</span> Careful garment handling</span>
             </div>
           </div>
 
-          <a class="hero-visual" href="https://shivaryank.github.io/Kareena-s-booking-page/" target="_blank" rel="noopener noreferrer" aria-label="Open 60-second pickup booking page">
-            <div class="rack-bar" aria-hidden="true"></div>
-            <div class="garments" aria-hidden="true">
-              <div class="garment"></div>
-              <div class="garment"></div>
-              <div class="garment"></div>
-            </div>
-            <div class="booking-card-float">
-              <div>
-                <strong>Book Pickup Now</strong>
-                <small>Dry Clean • Laundry • Shoes • 60s Booking</small>
+          <!-- Right Visual Column with pickup.png -->
+          <a href="https://shivaryank.github.io/Kareena-s-booking-page/" target="_blank" rel="noopener noreferrer" aria-label="Open 60-second pickup booking page" class="lg:col-span-5 relative min-h-[340px] sm:min-h-[400px] lg:min-h-full bg-gradient-to-br from-[#e5dfd2] to-[#cfc8b8] block group overflow-hidden">
+            <!-- pickup.png with graceful fallback to styled placeholder -->
+            <img
+              src="pickup.png"
+              alt="Free home pickup and freshly pressed garments"
+              class="w-full h-full object-cover block transition-transform duration-500 group-hover:scale-105"
+              onerror="this.onerror=null; this.src='https://placehold.co/700x800/d8d1c2/3f4934?text=Kareena%27s+Free+Pickup';"
+            >
+
+            <!-- Subtle Gradient Overlay for Contrast -->
+            <div class="absolute inset-0 bg-gradient-to-t from-ink/30 via-transparent to-transparent pointer-events-none"></div>
+
+            <!-- Floating Booking Card -->
+            <div class="absolute bottom-5 left-5 right-5 sm:bottom-7 sm:left-7 sm:right-7 bg-paper/95 backdrop-blur-md text-ink p-4 sm:p-5 rounded-2xl shadow-float flex items-center justify-between gap-4 transition-transform duration-300 group-hover:-translate-y-1.5">
+              <div class="min-w-0">
+                <strong class="block font-serif text-xl sm:text-[1.28rem] text-olive leading-tight">Book Pickup Now</strong>
+                <small class="block text-muted text-xs sm:text-[0.82rem] mt-0.5 truncate">Dry Clean • Laundry • Shoes • 60s Booking</small>
               </div>
-              <div class="booking-arrow" aria-hidden="true">→</div>
+              <div class="flex-shrink-0 w-11 h-11 rounded-full bg-olive text-white flex items-center justify-center text-lg font-bold group-hover:bg-olive-muted transition" aria-hidden="true">
+                →
+              </div>
             </div>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- Services & Rates -->
-    <section class="services" id="services">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">What we do</p>
-            <h2>Care that shows</h2>
+    <!-- Services & Pricing Section -->
+    <section id="services" class="bg-paper py-16 sm:py-20">
+      <div class="max-w-[1160px] mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-10">
+          <div class="lg:col-span-7">
+            <p class="text-rose text-xs font-extrabold tracking-[0.14em] uppercase mb-3">What we do</p>
+            <h2 class="font-serif text-4xl sm:text-5xl text-ink tracking-tight font-medium">Care that shows</h2>
           </div>
-          <p>From everyday wardrobe laundry and delicate sarees to salon makeovers, our services are built for quality, convenience, and personal attention.</p>
+          <p class="lg:col-span-5 text-muted text-base m-0">
+            From everyday wardrobe laundry and delicate sarees to salon makeovers, our services are built for quality, convenience, and personal attention.
+          </p>
         </div>
-        <div class="service-grid">
-          <article class="card service-card laundry">
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Card 1: Dry Cleaning & Garment Care -->
+          <article class="bg-sage-soft border border-hairline rounded-[24px] p-7 sm:p-9 flex flex-col justify-between gap-7">
             <div>
-              <div class="icon" aria-hidden="true">♧</div>
-              <h3>Dry Cleaning &amp; Garment Care</h3>
-              <p>Thoughtful cleaning, stain attention, and crisp steam finishing so every outfit stays fresh and ready to wear.</p>
-              <ul class="service-list">
-                <li>Dry cleaning</li>
-                <li>Daily wear laundry</li>
-                <li>Steam ironing</li>
-                <li>Sarees &amp; occasion wear</li>
-                <li>Shoe cleaning</li>
-                <li>Stain treatment</li>
+              <div class="w-12 h-12 rounded-full border border-olive text-olive flex items-center justify-center text-xl mb-5" aria-hidden="true">♧</div>
+              <h3 class="font-serif text-2xl sm:text-[1.7rem] text-ink mb-2.5">Dry Cleaning &amp; Garment Care</h3>
+              <p class="text-muted text-[0.96rem]">Thoughtful cleaning, stain attention, and crisp steam finishing so every outfit stays fresh and ready to wear.</p>
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2.5 mt-5 text-muted text-[0.94rem]">
+                <li class="flex items-center gap-2"><span class="text-rose font-bold">•</span> Dry cleaning</li>
+                <li class="flex items-center gap-2"><span class="text-rose font-bold">•</span> Daily wear laundry</li>
+                <li class="flex items-center gap-2"><span class="text-rose font-bold">•</span> Steam ironing</li>
+                <li class="flex items-center gap-2"><span class="text-rose font-bold">•</span> Sarees &amp; occasion wear</li>
+                <li class="flex items-center gap-2"><span class="text-rose font-bold">•</span> Shoe cleaning</li>
+                <li class="flex items-center gap-2"><span class="text-rose font-bold">•</span> Stain treatment</li>
               </ul>
             </div>
-            <div>
-              <div class="rate-strip" style="margin-bottom:16px">
-                <span class="rate-pill">Wash &amp; Fold — ₹99 / kg</span>
-                <span class="rate-pill">Wash &amp; Steam Iron — ₹125 / kg</span>
+
+            <div class="pt-5 border-t border-ink/10 space-y-4">
+              <div class="flex flex-wrap gap-2.5">
+                <span class="px-3.5 py-1.5 rounded-full bg-white/85 text-olive text-sm font-bold shadow-sm">Wash &amp; Fold — ₹99 / kg</span>
+                <span class="px-3.5 py-1.5 rounded-full bg-white/85 text-olive text-sm font-bold shadow-sm">Wash &amp; Steam Iron — ₹125 / kg</span>
               </div>
-              <a class="card-link" href="https://shivaryank.github.io/Kareena-s-booking-page/" target="_blank" rel="noopener noreferrer">Book laundry pickup →</a>
+              <a href="https://shivaryank.github.io/Kareena-s-booking-page/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-bold text-[0.95rem] text-olive hover:text-rose transition">
+                Book laundry pickup <span aria-hidden="true">→</span>
+              </a>
             </div>
           </article>
 
-          <article class="card service-card salon">
+          <!-- Card 2: Kareena's Beauty Salon -->
+          <article class="bg-rose-tint border border-hairline rounded-[24px] p-7 sm:p-9 flex flex-col justify-between gap-7">
             <div>
-              <div class="icon" aria-hidden="true">✦</div>
-              <h3>Kareena's Beauty Salon</h3>
-              <p>Polished, personalized beauty and makeup services designed to enhance your natural look for everyday care and big celebrations.</p>
-              <ul class="service-list">
-                <li>Bridal &amp; party makeup</li>
-                <li>Haircuts &amp; hair spa</li>
-                <li>Facials &amp; cleanups</li>
-                <li>De-tan &amp; waxing</li>
-                <li>Threading</li>
-                <li>Smoothening &amp; keratin</li>
+              <div class="w-12 h-12 rounded-full border border-rose text-rose flex items-center justify-center text-xl mb-5" aria-hidden="true">✦</div>
+              <h3 class="font-serif text-2xl sm:text-[1.7rem] text-ink mb-2.5">Kareena's Beauty Salon</h3>
+              <p class="text-muted text-[0.96rem]">Polished, personalized beauty and makeup services designed to enhance your natural look for everyday care and big celebrations.</p>
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2.5 mt-5 text-muted text-[0.94rem]">
+                <li class="flex items-center gap-2"><span class="text-rose font-bold">•</span> Bridal &amp; party makeup</li>
+                <li class="flex items-center gap-2"><span class="text-rose font-bold">•</span> Haircuts &amp; hair spa</li>
+                <li class="flex items-center gap-2"><span class="text-rose font-bold">•</span> Facials &amp; cleanups</li>
+                <li class="flex items-center gap-2"><span class="text-rose font-bold">•</span> De-tan &amp; waxing</li>
+                <li class="flex items-center gap-2"><span class="text-rose font-bold">•</span> Threading</li>
+                <li class="flex items-center gap-2"><span class="text-rose font-bold">•</span> Smoothening &amp; keratin</li>
               </ul>
             </div>
-            <div style="padding-top:20px; border-top: 1px solid rgba(37,39,31,.12);">
-              <a class="card-link" href="https://wa.me/917013268710" target="_blank" rel="noopener noreferrer">Enquire or book on WhatsApp →</a>
+
+            <div class="pt-5 border-t border-ink/10">
+              <a href="tel:+917013268710" class="inline-flex items-center gap-1.5 font-bold text-[0.95rem] text-olive hover:text-rose transition">
+                Call or message to book <span aria-hidden="true">→</span>
+              </a>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 3-Step 60-Second Booking Band -->
-    <section class="steps-band">
-      <div class="wrap">
-        <p class="eyebrow" style="color:var(--rose-soft)">Simple &amp; Fast</p>
-        <h2>How doorstep pickup works</h2>
-        <div class="steps-grid">
-          <div class="step-item">
-            <div class="step-num">01</div>
-            <strong>Pick Date &amp; Slot</strong>
-            <p>Choose a convenient morning or evening pickup window in under a minute.</p>
+    <!-- 3-Step Booking Strip -->
+    <section class="bg-olive text-white py-16 sm:py-20">
+      <div class="max-w-[1160px] mx-auto px-4 sm:px-6">
+        <p class="text-rose-soft text-xs font-extrabold tracking-[0.14em] uppercase mb-3">Simple &amp; Fast</p>
+        <h2 class="font-serif text-4xl sm:text-5xl text-white tracking-tight font-medium mb-9">How doorstep pickup works</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-9">
+          <div class="p-6 sm:p-7 rounded-[20px] bg-white/[0.08] border border-white/15">
+            <div class="font-serif text-3xl text-rose-soft leading-none mb-3">01</div>
+            <strong class="block text-lg font-semibold mb-1.5">Pick Date &amp; Slot</strong>
+            <p class="text-white/75 text-sm">Choose a convenient morning or evening pickup window in under a minute.</p>
           </div>
-          <div class="step-item">
-            <div class="step-num">02</div>
-            <strong>Select Services</strong>
-            <p>Pick Dry Clean, Laundry, or Shoes—no account creation required.</p>
+          <div class="p-6 sm:p-7 rounded-[20px] bg-white/[0.08] border border-white/15">
+            <div class="font-serif text-3xl text-rose-soft leading-none mb-3">02</div>
+            <strong class="block text-lg font-semibold mb-1.5">Select Services</strong>
+            <p class="text-white/75 text-sm">Pick Dry Clean, Laundry, or Shoes—no account creation required.</p>
           </div>
-          <div class="step-item">
-            <div class="step-num">03</div>
-            <strong>Pickup &amp; Fresh Delivery</strong>
-            <p>We collect from your doorstep in Piska Nagri and return everything pressed and fresh.</p>
+          <div class="p-6 sm:p-7 rounded-[20px] bg-white/[0.08] border border-white/15">
+            <div class="font-serif text-3xl text-rose-soft leading-none mb-3">03</div>
+            <strong class="block text-lg font-semibold mb-1.5">Pickup &amp; Fresh Delivery</strong>
+            <p class="text-white/75 text-sm">We collect from your doorstep in Piska Nagri and return everything pressed and fresh.</p>
           </div>
         </div>
-        <a class="btn btn-light" href="https://shivaryank.github.io/Kareena-s-booking-page/" target="_blank" rel="noopener noreferrer">Open 60-Sec Booking Page →</a>
+
+        <a href="https://shivaryank.github.io/Kareena-s-booking-page/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-full bg-white text-olive font-bold text-[0.96rem] hover:-translate-y-0.5 hover:shadow-lg transition">
+          Open 60-Sec Booking Page <span aria-hidden="true">→</span>
+        </a>
       </div>
     </section>
 
-    <!-- About / Why Choose Us -->
-    <section id="about">
-      <div class="wrap why-grid">
-        <div class="quote">
-          <p class="eyebrow" style="color:#d8b7ae">Our promise</p>
-          <h2>Personal service, without the fuss.</h2>
-          <p>We want every visit and pickup to feel simple and reassuring. Expect straightforward pricing, attention to detail, and service that respects your time.</p>
-          <a class="btn" style="border-color:#fff;color:#fff" href="#contact">Plan your visit</a>
-        </div>
-        <div>
-          <p class="eyebrow">Why choose Kareena's</p>
-          <h2>Made for real life and special days</h2>
-          <div class="features">
-            <div class="feature"><strong>Quality care</strong><span>Careful handling, stain checks, and crisp finishing.</span></div>
-            <div class="feature"><strong>Free home pickup</strong><span>Doorstep collection right here in Piska Nagri.</span></div>
-            <div class="feature"><strong>Clean studio</strong><span>A professional and welcoming local setting.</span></div>
-            <div class="feature"><strong>All-in-one convenience</strong><span>Dry cleaning and salon services under one roof.</span></div>
+    <!-- About / Why Choose Kareena's -->
+    <section id="about" class="py-16 sm:py-20">
+      <div class="max-w-[1160px] mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <!-- Promise Card -->
+          <div class="lg:col-span-5 bg-olive text-white rounded-[24px] p-8 sm:p-11 shadow-editorial">
+            <p class="text-[#d8b7ae] text-xs font-extrabold tracking-[0.14em] uppercase mb-3">Our promise</p>
+            <h2 class="font-serif text-3xl sm:text-4xl text-white leading-tight font-medium mb-4">Personal service, without the fuss.</h2>
+            <p class="text-white/80 text-base mb-6">
+              We want every visit and pickup to feel simple and reassuring. Expect straightforward pricing, attention to detail, and service that respects your time.
+            </p>
+            <a href="#contact" class="inline-flex items-center justify-center min-h-[48px] px-6 rounded-full border border-white/75 text-white font-bold text-sm hover:bg-white/10 transition">
+              Plan your visit
+            </a>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- Gallery -->
-    <section class="gallery" id="gallery">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Gallery</p>
-            <h2>A glimpse of our work</h2>
-          </div>
-          <p>Swap these styled blocks anytime with real photos of your freshly pressed garments, studio interior, and makeup looks.</p>
-        </div>
-        <div class="gallery-grid">
-          <div class="gallery-item"><span>Pressed Garments &amp; Sarees</span></div>
-          <div class="gallery-item"><span>Bridal &amp; Salon Looks</span></div>
-          <div class="gallery-item"><span>Free Home Pickup</span></div>
-        </div>
-      </div>
-    </section>
+          <!-- 2x2 Feature Grid -->
+          <div class="lg:col-span-7">
+            <p class="text-rose text-xs font-extrabold tracking-[0.14em] uppercase mb-3">Why choose Kareena's</p>
+            <h2 class="font-serif text-4xl sm:text-5xl text-ink tracking-tight font-medium mb-6">Made for real life and special days</h2>
 
-    <!-- Contact -->
-    <section id="contact">
-      <div class="wrap contact-grid">
-        <div class="card contact-panel">
-          <p class="eyebrow" style="color:#d8b7ae">Contact</p>
-          <h2>We would love to help</h2>
-          <p>Call, message on WhatsApp, or drop by the studio in Piska Nagri.</p>
-          <div class="contact-list">
-            <div class="contact-row"><small>Phone</small><a href="tel:+917013268710">+91 70132 68710</a></div>
-            <div class="contact-row"><small>WhatsApp</small><a href="https://wa.me/917013268710" target="_blank" rel="noopener noreferrer">Message on WhatsApp →</a></div>
-            <div class="contact-row"><small>Email</small><a href="mailto:Kareenacare.ranchi@gmail.com">Kareenacare.ranchi@gmail.com</a></div>
-            <div class="contact-row"><small>Address</small><span>Check Post, Piska Nagri, Itki Side Road (Between Hotel Payal &amp; Apna Mart), Ranchi, Jharkhand</span></div>
-          </div>
-        </div>
-        <div class="details">
-          <div class="card">
-            <p class="eyebrow">Opening hours</p>
-            <h3>Visit at a convenient time</h3>
-            <div class="hours">
-              <span>Monday – Saturday</span><strong>10:00 AM – 8:00 PM</strong>
-              <span>Sunday</span><strong>10:00 AM – 8:00 PM</strong>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-5 sm:p-6 bg-paper/70 border-t-2 border-hairline rounded-xl">
+                <strong class="block text-ink text-base mb-1">Quality care</strong>
+                <span class="text-muted text-sm">Careful handling, stain checks, and crisp finishing.</span>
+              </div>
+              <div class="p-5 sm:p-6 bg-paper/70 border-t-2 border-hairline rounded-xl">
+                <strong class="block text-ink text-base mb-1">Free home pickup</strong>
+                <span class="text-muted text-sm">Doorstep collection right here in Piska Nagri.</span>
+              </div>
+              <div class="p-5 sm:p-6 bg-paper/70 border-t-2 border-hairline rounded-xl">
+                <strong class="block text-ink text-base mb-1">Clean studio</strong>
+                <span class="text-muted text-sm">A professional and welcoming local setting.</span>
+              </div>
+              <div class="p-5 sm:p-6 bg-paper/70 border-t-2 border-hairline rounded-xl">
+                <strong class="block text-ink text-base mb-1">All-in-one convenience</strong>
+                <span class="text-muted text-sm">Dry cleaning and salon services under one roof.</span>
+              </div>
             </div>
           </div>
-          <div class="map-card">
-            <strong>Find us on Google Maps</strong>
-            <p style="margin:0">Located on the Itki side road at Check Post, Piska Nagri—right between Hotel Payal and Apna Mart.</p>
-            <a class="btn btn-secondary" style="width:fit-content; margin-top:6px" href="https://www.google.com/maps/search/?api=1&query=Kareena's+Dry+Cleaners+Piska+Nagri+Ranchi" target="_blank" rel="noopener noreferrer">Get directions →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="bg-paper py-16 sm:py-20">
+      <div class="max-w-[1160px] mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-10">
+          <div class="lg:col-span-7">
+            <p class="text-rose text-xs font-extrabold tracking-[0.14em] uppercase mb-3">Gallery</p>
+            <h2 class="font-serif text-4xl sm:text-5xl text-ink tracking-tight font-medium">A glimpse of our work</h2>
+          </div>
+          <p class="lg:col-span-5 text-muted text-base m-0">
+            Swap these styled blocks anytime with real photos of your freshly pressed garments, studio interior, and makeup looks.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4">
+          <div class="sm:col-span-2 lg:col-span-6 min-h-[250px] p-6 rounded-[20px] flex items-end bg-gradient-to-br from-[#e8e2d5] to-[#c8cfc2]">
+            <span class="px-3.5 py-1.5 rounded-full bg-white/85 text-ink text-xs font-bold shadow-sm">Pressed Garments &amp; Sarees</span>
+          </div>
+          <div class="lg:col-span-3 min-h-[250px] p-6 rounded-[20px] flex items-end bg-gradient-to-br from-[#f1dcd5] to-[#d7b2aa]">
+            <span class="px-3.5 py-1.5 rounded-full bg-white/85 text-ink text-xs font-bold shadow-sm">Bridal &amp; Salon Looks</span>
+          </div>
+          <div class="lg:col-span-3 min-h-[250px] p-6 rounded-[20px] flex items-end bg-gradient-to-br from-[#d4d9d2] to-[#aeb8aa]">
+            <span class="px-3.5 py-1.5 rounded-full bg-white/85 text-ink text-xs font-bold shadow-sm">Free Home Pickup</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 sm:py-20">
+      <div class="max-w-[1160px] mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Left Olive Contact Card -->
+          <div class="lg:col-span-5 bg-olive text-white rounded-[24px] p-7 sm:p-9">
+            <p class="text-[#d8b7ae] text-xs font-extrabold tracking-[0.14em] uppercase mb-3">Contact</p>
+            <h2 class="font-serif text-3xl sm:text-4xl text-white font-medium mb-3">We would love to help</h2>
+            <p class="text-white/80 text-sm mb-6">Call, message, or drop by the studio in Piska Nagri.</p>
+
+            <div class="divide-y divide-white/20">
+              <div class="py-3.5">
+                <small class="block text-white/65 text-[0.7rem] uppercase tracking-[0.12em] font-semibold">Phone</small>
+                <a href="tel:+917013268710" class="text-white font-bold text-base hover:text-rose-soft transition">+91 70132 68710</a>
+              </div>
+              <div class="py-3.5">
+                <small class="block text-white/65 text-[0.7rem] uppercase tracking-[0.12em] font-semibold">Email</small>
+                <a href="mailto:Kareenacare.ranchi@gmail.com" class="text-white font-bold text-base break-all hover:text-rose-soft transition">Kareenacare.ranchi@gmail.com</a>
+              </div>
+              <div class="py-3.5">
+                <small class="block text-white/65 text-[0.7rem] uppercase tracking-[0.12em] font-semibold">Address</small>
+                <span class="text-white/95 text-[0.95rem]">Check Post, Piska Nagri, Itki Side Road (Between Hotel Payal &amp; Apna Mart), Ranchi, Jharkhand</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Opening Hours + Google Maps -->
+          <div class="lg:col-span-7 flex flex-col gap-6">
+            <div class="bg-paper border border-hairline rounded-[24px] p-7 sm:p-9">
+              <p class="text-rose text-xs font-extrabold tracking-[0.14em] uppercase mb-2">Opening hours</p>
+              <h3 class="font-serif text-2xl sm:text-[1.7rem] text-ink mb-5">Visit at a convenient time</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-muted text-[0.96rem]">
+                <div class="flex justify-between sm:block border-b sm:border-b-0 border-hairline pb-2 sm:pb-0">
+                  <span class="block">Monday – Saturday</span>
+                  <strong class="text-ink">10:00 AM – 8:00 PM</strong>
+                </div>
+                <div class="flex justify-between sm:block">
+                  <span class="block">Sunday</span>
+                  <strong class="text-ink">10:00 AM – 8:00 PM</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex-1 bg-[#f3f0e7] border border-dashed border-[#9a9b8d] rounded-[24px] p-7 sm:p-9 flex flex-col justify-center gap-3">
+              <strong class="text-ink text-lg">Find us on Google Maps</strong>
+              <p class="text-muted text-sm m-0 max-w-lg">
+                Located on the Itki side road at Check Post, Piska Nagri—right between Hotel Payal and Apna Mart.
+              </p>
+              <a href="https://www.google.com/maps/search/?api=1&query=Kareena's+Dry+Cleaners+Piska+Nagri+Ranchi" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-fit mt-2 min-h-[46px] px-6 rounded-full border border-olive text-olive font-bold text-sm hover:bg-olive hover:text-white transition">
+                Get directions <span class="ml-1.5" aria-hidden="true">→</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="wrap footer-row">
-      <div><strong>Kareena's Dry Cleaners &amp; Beauty Salon</strong><br><small>Check Post, Piska Nagri, Ranchi</small></div>
-      <div style="display:flex; gap:20px; align-items:center; flex-wrap:wrap">
-        <a href="https://shivaryank.github.io/Kareena-s-booking-page/" target="_blank" rel="noopener noreferrer">Book in 60s</a>
-        <a href="tel:+917013268710">+91 70132 68710</a>
+  <!-- Footer -->
+  <footer class="bg-olive-charcoal text-white/75 py-9 text-sm">
+    <div class="max-w-[1160px] mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+      <div>
+        <strong class="text-white text-base block">Kareena's Dry Cleaners &amp; Beauty Salon</strong>
+        <small class="text-white/60">Check Post, Piska Nagri, Ranchi</small>
+      </div>
+      <div class="flex flex-wrap items-center gap-5">
+        <a href="https://shivaryank.github.io/Kareena-s-booking-page/" target="_blank" rel="noopener noreferrer" class="text-white font-semibold hover:text-rose-soft transition">Book in 60s</a>
+        <a href="tel:+917013268710" class="text-white font-semibold hover:text-rose-soft transition">+91 70132 68710</a>
         <span>© <span id="year"></span> Kareena's</span>
       </div>
     </div>
   </footer>
 
+  <!-- Interactive Navigation & Year Script -->
   <script>
-    const menu = document.querySelector('.menu');
-    const links = document.querySelector('#nav-links');
-    menu.addEventListener('click', () => {
-      const open = links.classList.toggle('open');
-      menu.setAttribute('aria-expanded', String(open));
-      menu.textContent = open ? '×' : '☰';
+    const menuBtn = document.getElementById('menu-btn');
+    const navLinks = document.getElementById('nav-links');
+    const menuIcon = document.getElementById('menu-icon');
+
+    const toggleMenu = (forceClose = false) => {
+      const isOpen = forceClose ? false : navLinks.classList.contains('hidden');
+      if (isOpen) {
+        navLinks.classList.remove('hidden');
+        navLinks.classList.add('flex');
+        menuBtn.setAttribute('aria-expanded', 'true');
+        menuIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />';
+      } else {
+        navLinks.classList.add('hidden');
+        navLinks.classList.remove('flex');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />';
+      }
+    };
+
+    menuBtn.addEventListener('click', () => toggleMenu());
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        if (window.innerWidth < 768) toggleMenu(true);
+      });
     });
-    links.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-      links.classList.remove('open');
-      menu.setAttribute('aria-expanded', 'false');
-      menu.textContent = '☰';
-    }));
-    document.querySelector('#year').textContent = new Date().getFullYear();
+
+    document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 </body>
 </html>
